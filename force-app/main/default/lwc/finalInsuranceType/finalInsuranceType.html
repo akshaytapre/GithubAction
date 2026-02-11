@@ -1,0 +1,27 @@
+<template>
+    <lightning-card>
+    <h1>Child 2</h1>
+            <lightning-tabset variant="scoped">
+        <lightning-tab label="Insurance Data">
+            <template if:true={insurance.data}>
+                <div class="slds-scrollable_y">
+                    <lightning-layout horizontal-align="center" multiple-rows="true">
+                        <template for:each={insurance.data} for:item="insu">
+                            <lightning-layout-item key={insu.id} size="12" small-device-size="6" medium-device-size="4" large-device-size="3" padding="around-small">
+                                Name : {insu.Name}
+                            </lightning-layout-item>
+                        </template>
+                        
+                    </lightning-layout>
+                </div>
+            </template>
+        </lightning-tab>
+        <lightning-tab label="Available Technician Location" title="2nd tab extended title">
+            <lightning-map map-markers={mapMarkers}> </lightning-map>
+        </lightning-tab>
+        <lightning-tab label="Item Three">
+            Three Content !
+        </lightning-tab>
+    </lightning-tabset>
+    </lightning-card>
+</template>

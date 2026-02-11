@@ -1,0 +1,14 @@
+<template>
+    <template if:true={cardata}>
+         <lightning-layout horizontal-align="center" multiple-rows="true">
+        <template for:each={cardata} for:item="car">
+            <div key={car.Id}>
+                <lightning-layout-item  size="12" small-device-size="6"  medium-device-size="4" large-device-size="3" padding="around-small" >
+                <c-car-tile car={car} insurance-id={car.Id} oncarclicked={handleTile}></c-car-tile>
+                    </lightning-layout-item>
+                </div>
+            
+        </template>
+        </lightning-layout>
+        </template>
+</template>

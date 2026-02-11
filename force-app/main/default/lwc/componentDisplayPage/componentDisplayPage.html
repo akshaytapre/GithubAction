@@ -1,0 +1,16 @@
+<template>
+    <lightning-card>
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item size="12">
+                <lightning-combobox 
+                label="Select a Component" 
+                value={value} 
+                options={carOptions} 
+                onchange={handleComponentChange}></lightning-combobox>
+        </lightning-layout-item>
+        <lightning-layout-item size="12">
+            <c-tab-component car-type-id={selectedId}></c-tab-component>
+        </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

@@ -1,0 +1,90 @@
+<template>
+    <lightning-card>
+        
+        <template if:true={insuranceId}>
+            
+            <lightning-record-view-form
+                record-id={insuranceId}
+                object-api-name="Insurance_Plan__c">
+                
+                <div class="slds-box slds-theme_default">
+                    <!-- Display individual fields -->
+                    <lightning-output-field field-name="Name"></lightning-output-field>
+                    <lightning-output-field field-name="Car__c"></lightning-output-field>
+                    
+                </div>
+            </lightning-record-view-form>
+            <lightning-button label="Create Insurance" variant="brand" onclick={handleOpenModal}></lightning-button>
+            
+        </template>
+        <template if:true={insurancePlan}>
+            <lightning-record-view-form
+                record-id={insurancePlan}
+                object-api-name="Insurance_Plan__c">
+                
+                <div class="slds-box slds-theme_default">
+                    <!-- Display individual fields -->
+                    <lightning-output-field field-name="Name"></lightning-output-field>
+                    <lightning-output-field field-name="Car__c"></lightning-output-field>
+                    <lightning-output-field field-name="Amount__c"></lightning-output-field>
+                    <lightning-output-field field-name="Vehicle__c"></lightning-output-field>
+                    
+                </div>
+            </lightning-record-view-form>
+            </template>
+            <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Create Insurance Record</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={handleCloseModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                    </button>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input
+                        name="Name"
+                        label="Insurance Name"
+                        value={insuranceName}
+                        onchange={handleParam}
+                    ></lightning-input>
+
+                    <lightning-input
+                        name="Amount__c"
+                        label="Insurance Amount"
+                        type="number"
+                        value={insuranceAmount}
+                        onchange={handleParam}
+                    ></lightning-input>
+
+                    
+                    <lightning-combobox
+                        name="Vehicle"
+                        label="Vehicle"
+                        value={selectedValue}
+                        options={vehicleOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Submit"
+                        onclick={handleSubmit}
+                        class="slds-m-left_small"
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    </lightning-card>
+</template>

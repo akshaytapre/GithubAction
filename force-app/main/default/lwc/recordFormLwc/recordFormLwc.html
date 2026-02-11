@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Create Astronaut Record">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Astronaut Name" value={astronautName} onchange={handleChange} data-field="Name"></lightning-input>
+            <lightning-input label="Country" value={country} onchange={handleChange} data-field="Country__c"></lightning-input>
+            <lightning-input label="Mission" value={mission} onchange={handleChange} data-field="Mission__c"></lightning-input>
+            
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Create Record" onclick={createAstronaut}></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={recordId}>
+            <div class="slds-m-top_medium">
+                <p>✅ Record created successfully! Record Id: {recordId}</p>
+            </div>
+            <lightning-record-form
+                record-id={recordId}
+                object-api-name="Astronaut__c"
+                mode="view"
+                columns="2"
+                layout-type="Full"
+            ></lightning-record-form>
+        </template>
+    </lightning-card>
+</template>
