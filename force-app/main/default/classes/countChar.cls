@@ -9,6 +9,7 @@ public with sharing class countChar {
                 
             }
         }
+        //System.debug
         return mapOfChar;
 }
 }
